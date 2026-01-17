@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Die With A Smile - Lyrics Sync</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: black;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        height: 100vh;
+        overflow: hidden;
+    }
+    .background {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+        transition: background-image 1s ease-in-out;
+    }
+    .lyrics {
+        text-align: center;
+        padding: 20px;
+        background: rgba(0,0,0,0.5);
+        border-radius: 15px;
+    }
+    h1 { font-size: 32px; margin-bottom: 10px; }
+    p { font-size: 22px; margin: 5px 0; }
+</style>
+</head>
+<body>
+
+<div class="background" id="bg"></div>
+
+<div class="lyrics">
+    <h1 id="english"></h1>
+    <p id="arabic"></p>
+</div>
+
+<audio id="audio" autoplay>
+    <source src="PUT_YOUR_AUDIO_LINK_HERE.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const lyrics = [
+  {time: 0, eng: "Wherever you go, that's where I'll follow", arab: "أينما تذهب، هناك سأتبعك", bg:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+  {time: 6, eng: "Nobody's promised tomorrow", arab: "لا أحد يضمن لنا غدًا", bg:"https://images.unsplash.com/photo-1501785888041-af3ef285b470"},
+  {time: 12, eng: "So I'ma love you every night like it's the last night", arab: "سأحبك كل ليلة كأنها الليلة الأخيرة", bg:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e"},
+  {time: 18, eng: "If the world was ending", arab: "إذا كان العالم سينتهي", bg:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+  {time: 22, eng: "I'd wanna be next to you", arab: "أريد أن أكون بجانبك", bg:"https://images.unsplash.com/photo-1501785888041-af3ef285b470"},
+  {time: 28, eng: "If the party was over", arab: "إذا انتهت الحفلة", bg:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e"},
+  {time: 33, eng: "And our time on Earth was through", arab: "وانتهى وقتنا على الأرض", bg:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+  {time: 38, eng: "I'd wanna hold you just for a while", arab: "أريد أن أحتضنك لحظة", bg:"https://images.unsplash.com/photo-1501785888041-af3ef285b470"},
+  {time: 43, eng: "And die with a smile", arab: "وأموت بابتسامة", bg:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e"},
+  {time: 48, eng: "If the world was ending", arab: "إذا كان العالم سينتهي", bg:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+  {time: 52, eng: "I'd wanna be next to you", arab: "أريد أن أكون بجانبك", bg:"https://images.unsplash.com/photo-1501785888041-af3ef285b470"}
+];
+
+const audio = document.getElementById("audio");
+const engEl = document.getElementById("english");
+const arabEl = document.getElementById("arabic");
+const bgEl = document.getElementById("bg");
+
+audio.ontimeupdate = () => {
+    const currentTime = audio.currentTime;
+    for(let i = lyrics.length-1; i>=0; i--){
+        if(currentTime >= lyrics[i].time){
+            engEl.textContent = lyrics[i].eng;
+            arabEl.textContent = lyrics[i].arab;
+            bgEl.style.backgroundImage = `url(${lyrics[i].bg})`;
+            break;
+        }
+    }
+}
+</script>
+
+</body>
+</html>
